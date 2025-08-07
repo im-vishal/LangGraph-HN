@@ -6,11 +6,15 @@ from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from langgraph.prebuilt import ToolNode
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.sqlite import SqliteSaver
 import httpx
+import sqlite3
 
 load_dotenv()
 
-memory = InMemorySaver()
+sqlite_conn = sqlite3.connect("checkpoint.sqlite", check_same_thread=False)
+
+memory = SqliteSaver(sqlite_conn)
 
 llm = ChatOpenAI(http_client=httpx.Client(verify=False))
 
